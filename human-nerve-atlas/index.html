@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Nerve Atlas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Animated human nerve atlas"></canvas>
+
+  <div id="cursor"></div>
+  <div class="vignette"></div>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <div class="corners">
+    <span class="corner top-left"></span>
+    <span class="corner top-right"></span>
+    <span class="corner bottom-left"></span>
+    <span class="corner bottom-right"></span>
+  </div>
+
+  <aside class="panel panel-left">
+    <div class="panel-header">
+      <span class="indicator" id="indicator"></span>
+      <div>
+        <p class="eyebrow">Live bioelectric field</p>
+        <h1>Human Nerve Atlas</h1>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <span class="metric-label">Signal State</span>
+        <strong class="metric-value" id="signal-state">IDLE</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Neural Paths</span>
+        <strong class="metric-value" id="path-count">0</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Pulse Speed</span>
+        <strong class="metric-value" id="pulse-speed">0.00x</strong>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Active Impulses</span>
+        <strong class="metric-value" id="active-impulses">0</strong>
+      </div>
+    </div>
+
+    <div class="bar-block">
+      <div class="bar-meta">
+        <span>Propagation</span>
+        <span id="propagation-value">08%</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="propagation-bar"></div></div>
+    </div>
+
+    <div class="bar-block">
+      <div class="bar-meta">
+        <span>Peripheral Load</span>
+        <span id="load-value">21%</span>
+      </div>
+      <div class="bar-track warm"><div class="bar-fill" id="load-bar"></div></div>
+    </div>
+
+    <p class="status-line" id="status-line">Click anywhere to send a full-body nerve impulse.</p>
+  </aside>
+
+  <aside class="panel panel-right">
+    <p class="eyebrow">Interaction</p>
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-swatch cyan"></span>
+        <span>Baseline nerve lattice</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch gold"></span>
+        <span>Impulse propagation</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-swatch rose"></span>
+        <span>Ganglia / major junctions</span>
+      </div>
+    </div>
+
+    <div class="coord-block">
+      <span id="coord-x">X 0.000</span>
+      <span id="coord-y">Y 0.000</span>
+      <span id="coord-depth">FIELD 1.000</span>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
